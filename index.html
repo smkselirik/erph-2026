@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semakan e-RPH 2026 - SMK SELIRIK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #2b0505; /* Dark Maroon Deep */
+            --secondary-bg: #4a0d0d; /* Lighter Maroon */
+            --card-bg: #ffffff;
+            --text-dark: #333333;
+            --text-light: #f5f5f5;
+            --accent: #ffd700; /* Gold */
+            --success: #198754;
+            --danger: #dc3545;
+            --border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(43,5,5,0.9) 100%), url('https://www.transparenttextures.com/patterns/cubes.png');
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .logo-container img {
+            height: 100px; /* Saiz logo */
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 8px rgba(255,215,0,0.3));
+            background: rgba(255,255,255,0.1);
+            padding: 5px;
+            border-radius: 50%;
+        }
+
+        header h1 {
+            margin: 5px 0;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #fff;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-weight: 300;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        /* Search Section */
+        .search-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        .search-box label {
+            display: block;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        input[type="text"] {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            width: 60%;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--secondary-bg);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 13, 13, 0.2);
+        }
+
+        button {
+            padding: 12px 25px;
+            background-color: var(--secondary-bg);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #6d1515;
+        }
+
+        /* Results Section */
+        #result-area {
+            display: none;
+            animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: var(--card-bg);
+            color: var(--text-dark);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            border-left: 6px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::after {
+            content: "GURU";
+            position: absolute;
+            right: -10px;
+            bottom: -20px;
+            font-size: 5rem;
+            color: rgba(0,0,0,0.03);
+            font-weight: bold;
+            pointer-events: none;
+        }
+
+        .info-row {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .info-label {
+            width: 160px;
+            font-weight: bold;
+            color: #555;
+            flex-shrink: 0;
+        }
+
+        .info-value {
+            color: #000;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Weeks Grid */
+        .section-title {
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            color: var(--accent);
+        }
+
+        .weeks-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .week-card {
+            background: #fff;
+            color: #333;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .week-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .week-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        .week-title {
+            font-weight: bold;
+            color: var(--secondary-bg);
+            font-size: 1rem;
+        }
+
+        .week-date-head {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .data-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .data-value {
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        /* Badge Status */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .bg-hantar { background-color: #d1e7dd; color: #0f5132; }
+        .bg-tidak { background-color: #f8d7da; color: #842029; }
+        .bg-neutral { background-color: #e2e3e5; color: #41464b; }
+
+        /* Catatan Box */
+        .catatan-box {
+            background: #fff3cd;
+            color: #664d03;
+            border: 1px solid #ffecb5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        /* Utilities */
+        .loading { font-style: italic; color: #ccc; }
+        .error { color: #ff6b6b; font-weight: bold; margin-top: 10px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .input-group { flex-direction: column; }
+            input[type="text"] { width: 100%; box-sizing: border-box; }
+            button { width: 100%; }
+            .info-row { flex-direction: column; }
+            .info-label { width: 100%; margin-bottom: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img id="school-logo" src="" alt="Logo Sekolah" style="display:none;">
+        </div>
+        <h1>SMK SELIRIK, KAPIT</h1>
+        <h2>PORTAL SEMAKAN E-RPH 2026</h2>
+    </header>
+
+    <div class="container">
+        
+        <div class="search-box">
+            <label for="ic-input">Masukkan No. Kad Pengenalan Guru</label>
+            <div class="input-group">
+                <input type="text" id="ic-input" placeholder="Contoh: 881020135555" maxlength="14">
+                <button onclick="semakRekod()">Semak Sekarang</button>
+            </div>
+            <div id="status-loading" class="loading"></div>
+            <div id="status-error" class="error"></div>
+        </div>
+
+        <div id="result-area">
+            <div class="profile-card">
+                <div class="info-row">
+                    <div class="info-label">NAMA GURU</div>
+                    <div class="info-value" id="disp-nama"></div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">NO. KAD PENGENALAN</div>
+                    <div class="info-value" id="disp-ic"></div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">JAWATAN</div>
+                    <div class="info-value" id="disp-jawatan" style="font-weight:bold;"></div>
+                </div>
+            </div>
+
+            <div class="section-title">Analisis Penghantaran</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-hantar">0</div>
+                    <div class="stat-label">Bilangan Hantar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-tidak" style="color: #ff6b6b;">0</div>
+                    <div class="stat-label">Bilangan Tidak Hantar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-peratus">0%</div>
+                    <div class="stat-label">Peratus</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-label">Jumlah Minggu</div>
+                </div>
+            </div>
+            
+            <div id="catatan-area" class="catatan-box">
+                <strong>Catatan Pentadbir:</strong> <span id="disp-catatan"></span>
+            </div>
+
+            <div class="section-title" style="margin-top: 40px;">Rekod Mingguan</div>
+            <div class="weeks-container" id="weeks-list">
+                </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; Hakcipta NDJE@Selirik, Kapit 2026
+    </footer>
+
+    <script>
+        // URL Data Google Sheet
+        const DATA_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSAfGkb0V0XOKhlyjNgHNeSTVoRO6tw8gorjTKVzJ9lqLwm_pL38utfOBJOu7yXBMszjk6m78XP_6f2/pub?gid=1853580490&single=true&output=csv";
+
+        // Konfigurasi Minggu (Data Mapping)
+        // cD = Kolum Tarikh, cS = Kolum Status
+        const weeksConfig = [
+            { w: 1, date: "30.01.2026", cD: "F", cS: "G" },
+            { w: 2, date: "30.01.2026", cD: "J", cS: "K" },
+            { w: 3, date: "30.01.2026", cD: "N", cS: "O" },
+            { w: 4, date: "06.02.2026", cD: "R", cS: "S" },
+            { w: 5, date: "13.02.2026", cD: "V", cS: "W" },
+            { w: 6, date: "20.02.2026", cD: "Z", cS: "AA" },
+            { w: 7, date: "27.02.2026", cD: "AD", cS: "AE" }, // Prompt: AE
+            { w: 8, date: "06.03.2026", cD: "AH", cS: "AI" },
+            { w: 9, date: "13.03.2026", cD: "AL", cS: "AM" },
+            { w: 10, date: "20.03.2026", cD: "AP", cS: "AQ" },
+            { w: 11, date: "03.04.2026", cD: "AT", cS: "AU" },
+            { w: 12, date: "10.04.2026", cD: "AX", cS: "AY" },
+            { w: 13, date: "17.04.2026", cD: "BC", cS: "BD" },
+            { w: 14, date: "24.04.2026", cD: "BF", cS: "BG" },
+            { w: 15, date: "01.05.2026", cD: "BJ", cS: "BK" }, // Prompt: BK
+            { w: 16, date: "08.05.2026", cD: "BN", cS: "BO" },
+            { w: 17, date: "15.05.2026", cD: "BR", cS: "BS" },
+            { w: 18, date: "22.05.2026", cD: "BV", cS: "BW" },
+            { w: 19, date: "12.06.2026", cD: "BZ", cS: "CA" },
+            { w: 20, date: "19.06.2026", cD: "CD", cS: "CE" },
+            { w: 21, date: "26.06.2026", cD: "CH", cS: "CI" },
+            { w: 22, date: "03.07.2026", cD: "CL", cS: "CM" },
+            { w: 23, date: "10.07.2026", cD: "CP", cS: "CQ" },
+            { w: 24, date: "17.07.2026", cD: "CT", cS: "CU" },
+            { w: 25, date: "24.07.2026", cD: "CX", cS: "CY" },
+            { w: 26, date: "31.07.2026", cD: "DB", cS: "DC" },
+            { w: 27, date: "07.08.2026", cD: "DF", cS: "DG" }, // Prompt: DG
+            { w: 28, date: "14.08.2026", cD: "DJ", cS: "DK" },
+            { w: 29, date: "21.08.2026", cD: "DN", cS: "DO" },
+            { w: 30, date: "28.08.2026", cD: "DR", cS: "DS" },
+            { w: 31, date: "11.09.2026", cD: "DV", cS: "DW" },
+            { w: 32, date: "18.09.2026", cD: "DZ", cS: "EA" },
+            { w: 33, date: "25.09.2026", cD: "ED", cS: "EE" },
+            { w: 34, date: "02.10.2026", cD: "EH", cS: "EI" },
+            { w: 35, date: "09.10.2026", cD: "EL", cS: "EM" },
+            { w: 36, date: "16.10.2026", cD: "EP", cS: "EQ" },
+            { w: 37, date: "23.10.2026", cD: "ET", cS: "EU" },
+            { w: 38, date: "30.10.2026", cD: "EX", cS: "EY" },
+            { w: 39, date: "06.11.2026", cD: "FB", cS: "FC" },
+            { w: 40, date: "13.11.2026", cD: "FF", cS: "FG" },
+            { w: 41, date: "20.11.2026", cD: "FJ", cS: "FK" },
+            { w: 42, date: "27.11.2026", cD: "FN", cS: "FO" },
+            { w: 43, date: "04.12.2026", cD: "FQ", cS: "FS" }
+        ];
+
+        let csvData = [];
+        let isDataLoaded = false;
+
+        // Fungsi Tukar Huruf Kolum (cth: 'AA' -> 26)
+        function colToIndex(colName) {
+            let sum = 0;
+            for (let i = 0; i < colName.length; i++) {
+                sum *= 26;
+                sum += (colName.charCodeAt(i) - 'A'.charCodeAt(0) + 1);
+            }
+            return sum - 1; // 0-based index
+        }
+
+        // Fungsi Parse CSV Mudah
+        function parseCSV(text) {
+            const rows = [];
+            let currentRow = [];
+            let cell = "";
+            let inQuote = false;
+            
+            for(let i=0; i<text.length; i++){
+                let char = text[i];
+                let next = text[i+1];
+                
+                if(char === '"'){
+                    if(inQuote && next === '"'){ cell += '"'; i++; }
+                    else { inQuote = !inQuote; }
+                } else if(char === ',' && !inQuote){
+                    currentRow.push(cell.trim());
+                    cell = "";
+                } else if((char === '\r' || char === '\n') && !inQuote){
+                    if(cell || currentRow.length > 0) currentRow.push(cell.trim());
+                    if(currentRow.length > 0) rows.push(currentRow);
+                    currentRow = [];
+                    cell = "";
+                    if(char === '\r' && next === '\n') i++;
+                } else {
+                    cell += char;
+                }
+            }
+            if(cell || currentRow.length > 0){
+                currentRow.push(cell.trim());
+                rows.push(currentRow);
+            }
+            return rows;
+        }
+
+        // Init: Muat turun data
+        window.onload = function() {
+            document.getElementById('status-loading').innerText = "Sedang memuat turun data rekod...";
+            fetch(DATA_URL)
+                .then(res => res.text())
+                .then(text => {
+                    csvData = parseCSV(text);
+                    isDataLoaded = true;
+                    document.getElementById('status-loading').innerText = "";
+                    
+                    // Set Logo dari A1 (Row 0, Col 0)
+                    if(csvData.length > 0 && csvData[0][0]) {
+                        let logoUrl = csvData[0][0];
+                        if(logoUrl.startsWith('http')) {
+                            let img = document.getElementById('school-logo');
+                            img.src = logoUrl;
+                            img.style.display = 'inline-block';
+                        }
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    document.getElementById('status-loading').innerText = "";
+                    document.getElementById('status-error').innerText = "Gagal menyambung ke pangkalan data. Sila refresh.";
+                });
+        };
+
+        // Fungsi Carian
+        function semakRekod() {
+            if(!isDataLoaded) {
+                alert("Sila tunggu sebentar, data sedang dimuat turun.");
+                return;
+            }
+
+            let inputIC = document.getElementById('ic-input').value.trim();
+            if(!inputIC) {
+                alert("Sila masukkan No. Kad Pengenalan.");
+                return;
+            }
+
+            // Cari baris padanan (Kolum B = Indeks 1)
+            let userRow = null;
+            // Mula dari row 1 (anggap row 0 header)
+            for(let i=1; i<csvData.length; i++) {
+                let icInSheet = csvData[i][1] || "";
+                // Buang tanda sengkang (-) untuk perbandingan
+                if(icInSheet.replace(/\D/g,'') === inputIC.replace(/\D/g,'') && icInSheet !== "") {
+                    userRow = csvData[i];
+                    break;
+                }
+            }
+
+            let resArea = document.getElementById('result-area');
+            let errArea = document.getElementById('status-error');
+
+            if(userRow) {
+                errArea.innerText = "";
+                paparkanData(userRow);
+                resArea.style.display = 'block';
+            } else {
+                resArea.style.display = 'none';
+                errArea.innerText = "Tiada rekod dijumpai untuk No. Kad Pengenalan ini.";
+            }
+        }
+
+        function paparkanData(row) {
+            // 1. Profil (C=2, B=1, Jawatan=3? Anggap Jawatan col D/3 jika tidak disebut, tapi saya akan semak)
+            // *Nota: Prompt sebut "Nama Guru: kolum C", "No KP: kolum B". 
+            // Jawatan "bold", saya akan guna kolum D (index 3) sbg 'Standard', jika kosong letak '-'.
+            document.getElementById('disp-nama').innerText = row[2] || "-";
+            document.getElementById('disp-ic').innerText = row[1] || "-";
+            document.getElementById('disp-jawatan').innerText = (row[3] || "GURU"); 
+
+            // 2. Statistik (GG, GH, GI, GJ, GK)
+            document.getElementById('stat-tidak').innerText = row[colToIndex('GG')] || "0";
+            document.getElementById('stat-hantar').innerText = row[colToIndex('GH')] || "0";
+            document.getElementById('stat-total').innerText = row[colToIndex('GI')] || "0";
+            document.getElementById('stat-peratus').innerText = row[colToIndex('GJ')] || "0%";
+            
+            let catatan = row[colToIndex('GK')];
+            let noteBox = document.getElementById('catatan-area');
+            if(catatan && catatan.trim().length > 1) {
+                document.getElementById('disp-catatan').innerText = catatan;
+                noteBox.style.display = 'block';
+            } else {
+                noteBox.style.display = 'none';
+            }
+
+            // 3. Senarai Minggu
+            let weeksHTML = "";
+            weeksConfig.forEach(cfg => {
+                let dateSent = row[colToIndex(cfg.cD)] || "-";
+                let status = row[colToIndex(cfg.cS)] || "TIADA REKOD";
+                
+                // Tentukan warna badge
+                let badgeClass = "bg-neutral";
+                let statusLower = status.toLowerCase();
+                if(statusLower.includes('hantar') && !statusLower.includes('tidak')) {
+                    badgeClass = "bg-hantar";
+                } else if(statusLower.includes('tidak')) {
+                    badgeClass = "bg-tidak";
+                }
+
+                weeksHTML += `
+                    <div class="week-card">
+                        <div class="week-header">
+                            <span class="week-title">MINGGU ${cfg.w}</span>
+                            <span class="week-date-head">${cfg.date}</span>
+                        </div>
+                        <div class="data-label">Tarikh Hantar:</div>
+                        <div class="data-value">${dateSent}</div>
+                        <div class="data-label">Status:</div>
+                        <div class="badge ${badgeClass}">${status}</div>
+                    </div>
+                `;
+            });
+            document.getElementById('weeks-list').innerHTML = weeksHTML;
+        }
+        
+        // Enter key shortcut
+        document.getElementById("ic-input").addEventListener("keypress", function(event) {
+          if (event.key === "Enter") {
+            semakRekod();
+          }
+        });
+
+    </script>
+</body>
+</html>
